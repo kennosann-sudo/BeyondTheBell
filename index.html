@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Beyond The Bell</title>
-<meta name="claude:search" content="Official website for Beyond The Bell, a Roblox game set in Thailand. A full-screen summer hero shows fan art of a horned student in a gray and red school uniform, switching between a sakura daytime sky and a red petal sunset by Thailand time, with falling petals and a Play on Roblox button. Below are the update log, the team with live Roblox avatars, and beta test redeem codes.">
+<meta name="claude:search" content="Official website for Beyond The Bell, a Roblox game set in a Thai school town. A full-screen hero shows fan art of a horned student in a gray and red school uniform that switches between a sakura day and a red petal sunset by Thailand time, with the title stacked on three lines, a Play on Roblox button and a tilted link menu. Below are the update log, the team with live Roblox avatars, and a gray bulletin board of cut-out redeem code tickets for the beta test.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -46,12 +46,9 @@ html[data-time="day"] .art.day,html:not([data-time="day"]) .art.eve{opacity:1}
 .top .soon{color:#d8d2d8}
 .title{position:relative;z-index:2;justify-self:end;width:min(36rem,100%);padding:6rem clamp(1rem,5vw,3rem) clamp(2rem,6vw,4rem)}
 h1{font-size:clamp(3.6rem,10vw,7.4rem);letter-spacing:-.02em;text-shadow:5px 5px 0 var(--red)}
-.l2{display:block;padding-left:.9em}
-.title p{margin:1.1rem 0 1.5rem;font-size:1.15rem}
 .btns{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center}
 .play{display:inline-block;background:var(--red);color:var(--cream);font:800 1.25rem Kanit,sans-serif;font-style:italic;padding:.8rem 2.4rem .8rem 1.6rem;text-decoration:none;clip-path:polygon(0 0,100% 0,93% 100%,0 100%)}
 .play:hover{background:#ea3441}
-.off{font:500 .95rem "IBM Plex Sans Thai",sans-serif;color:#d8d2d8;border:2px dashed var(--gray);padding:.55rem 1rem}
 @media (max-width:780px){
   .hero{display:block;min-height:0}
   .art{position:absolute;height:68vw;min-height:15rem;inset:0 0 auto 0;object-position:12% 25%;
@@ -109,18 +106,75 @@ footer{padding:2rem clamp(1rem,5vw,3rem) 3rem;color:var(--muted);text-align:cent
 .sky{position:relative;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) rotate(-1.5deg);will-change:transform}
 .sky .layer{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:18% 18%;opacity:0;transition:opacity 1.8s ease}
 .sky .layer.on{opacity:1}
-.sub{font:1.2rem Sriracha,cursive;color:#f3a0a8;margin:1.2rem 0 .6rem}
-.codes{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fill,minmax(14rem,1fr))}
-.code{font:inherit;text-align:left;cursor:pointer;border:0;background:var(--cream);color:var(--card-ink);border-radius:12px;padding:.8rem 1rem;box-shadow:0 6px 14px rgba(0,0,0,.3);transition:transform .2s}
-.code:hover{transform:translateY(-3px)}
-.code b{display:block;font:800 1.3rem Kanit,sans-serif;font-style:italic;color:var(--red);overflow-wrap:anywhere}
-.code small{color:#5c5258;font-size:.9rem}
-.code.exp{background:#2d2a31;color:var(--muted);cursor:default;box-shadow:none}
-.code.exp:hover{transform:none}
-.code.exp b{color:#8c8791;text-decoration:line-through}
-.code.exp small{color:var(--muted)}
-.how{color:var(--muted);margin:1.4rem 0 0}
 @media (prefers-reduced-motion:reduce){.sky .layer,.title h1,.ini{transition:none}}
+
+/* ---- title, tag, menu ---- */
+.title .tag{display:inline-flex;align-items:center;gap:.6rem;background:rgba(18,16,20,.88);padding:.3rem .8rem .3rem .3rem;font:500 .9rem "IBM Plex Sans Thai",sans-serif;margin-bottom:1.1rem;transform:rotate(-1.5deg)}
+.tag b{background:var(--red);color:var(--cream);padding:.2rem .55rem;font:800 1rem Kanit,sans-serif;font-style:italic}
+.title h1{line-height:.9}
+.w{display:block;white-space:nowrap}
+.w2{padding-left:.5em;line-height:1.05}
+.w3{padding-left:.08em}
+.the{display:inline-block;background:var(--red);color:var(--cream);font-size:.4em;line-height:1;padding:.18em .5em .22em .4em;text-shadow:none;transform:rotate(-4deg);vertical-align:middle;box-shadow:4px 4px 0 var(--cream)}
+.title .play{margin-top:1.4rem}
+.menu{list-style:none;margin:1.6rem 0 0;padding:0;display:grid;gap:.1rem;transform:rotate(-2.5deg);transform-origin:left top}
+.menu li:nth-child(2){margin-left:1rem}.menu li:nth-child(3){margin-left:2rem}.menu li:nth-child(4){margin-left:3rem}
+.menu a,.menu .dim{display:inline-flex;align-items:baseline;gap:.7rem;font:800 clamp(1.7rem,4.2vw,2.3rem)/1.15 Kanit,sans-serif;font-style:italic;text-decoration:none;text-shadow:3px 3px 0 rgba(0,0,0,.55);transition:transform .2s}
+.menu small{font:500 .75rem/1 "IBM Plex Sans Thai",sans-serif;font-style:normal;background:var(--cream);color:var(--card-ink);padding:.28rem .5rem;transform:rotate(2deg);text-shadow:none;transition:background .2s,color .2s}
+.menu a:hover,.menu a:focus-visible{transform:translateX(.5rem)}
+.menu a:hover small,.menu a:focus-visible small{background:var(--red);color:var(--cream)}
+.menu .dim{color:#9d98a2}
+.menu .dim small{background:transparent;color:#b9b4bb;border:1px dashed #8a8a92}
+
+/* ---- codes board ---- */
+:root{--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+main{padding-bottom:4rem}
+.board{position:relative;isolation:isolate;padding-top:2rem}
+.board::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--grain),linear-gradient(#5b5a63,#45444c);clip-path:var(--edge,none)}
+.board section{max-width:62rem;margin:0 auto;padding:3.4rem clamp(1rem,5vw,3rem) 2rem}
+.board h2::after{background:repeating-linear-gradient(90deg,var(--cream) 0 22px,transparent 22px 44px);opacity:.55}
+.wall{display:grid;gap:2.6rem}
+@media (min-width:820px){.wall{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:start}}
+.chip{display:inline-block;margin:0 0 1rem;padding:.4rem .65rem;font:700 .78rem/1 "IBM Plex Sans Thai",sans-serif;letter-spacing:.1em;text-transform:uppercase;transform:rotate(-2deg)}
+.chip.on{background:var(--red);color:var(--cream)}
+.chip.off{margin-top:2.2rem;background:#2d2a31;color:var(--cream);border:1px solid #8a8a92}
+.rack{list-style:none;margin:0;padding:0;display:grid;gap:1.3rem 1.1rem;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr))}
+.rack li:nth-child(odd){transform:rotate(-1.3deg)}
+.rack li:nth-child(even){transform:rotate(1deg)}
+.ticket{position:relative;display:block;width:100%;padding:0;border:0;background:none;font:inherit;text-align:left;color:var(--card-ink);cursor:pointer;filter:drop-shadow(0 7px 7px rgba(0,0,0,.35));transition:transform .2s}
+.ticket:hover{transform:translateY(-3px) rotate(.8deg)}
+.ticket:active{transform:translateY(1px) scale(.99)}
+.paper{display:flex;min-height:5.2rem;background:var(--cream);
+  -webkit-mask:radial-gradient(circle 8px at 4.4rem 0,#0000 97%,#000),radial-gradient(circle 8px at 4.4rem 100%,#0000 97%,#000);
+  -webkit-mask-composite:source-in;
+  mask:radial-gradient(circle 8px at 4.4rem 0,#0000 97%,#000),radial-gradient(circle 8px at 4.4rem 100%,#0000 97%,#000);
+  mask-composite:intersect}
+.stub{flex:0 0 4.4rem;display:grid;place-content:center;justify-items:center;gap:.25rem;background:var(--red);color:var(--cream);border-right:2px dashed rgba(246,239,232,.75)}
+.stub b{font:800 1.5rem/1 Kanit,sans-serif;font-style:italic}
+.stub i{font:700 .62rem/1 "IBM Plex Sans Thai",sans-serif;font-style:normal;letter-spacing:.16em;text-transform:uppercase}
+.body{display:grid;align-content:center;gap:.15rem;padding:.8rem 1rem;min-width:0}
+.body strong{font:800 1.5rem/1.1 Kanit,sans-serif;font-style:italic;color:var(--red);overflow-wrap:anywhere}
+.hint{font:1.05rem Sriracha,cursive;color:#5c5258}
+.rubber,.copy-stamp{position:absolute;right:.7rem;top:50%;border:3px solid var(--red);border-radius:4px;color:var(--red);font:800 1.05rem/1 Kanit,sans-serif;font-style:italic;letter-spacing:.08em;text-transform:uppercase;padding:.2rem .5rem;pointer-events:none}
+.rubber{transform:translateY(-50%) rotate(-9deg)}
+.copy-stamp{opacity:0;transform:translateY(-50%) rotate(-9deg);background:var(--cream)}
+.copied .copy-stamp{opacity:.96;animation:thump .3s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes thump{from{opacity:0;transform:translateY(-50%) rotate(-9deg) scale(2.2)}to{opacity:.96;transform:translateY(-50%) rotate(-9deg) scale(1)}}
+.gone{cursor:default;filter:drop-shadow(0 5px 5px rgba(0,0,0,.3))}
+.gone:hover{transform:none}
+.gone .paper{background:#cdc6c3}
+.gone .stub{background:#77737b}
+.gone .body strong{color:#6d6870;text-decoration:line-through}
+.gone .hint{color:#5c5258}
+.memo{position:relative;background:#ebe3d8;color:var(--card-ink);padding:1.6rem 1.4rem 1.7rem;transform:rotate(1.6deg);filter:drop-shadow(0 8px 8px rgba(0,0,0,.35))}
+.memo::before{content:"";position:absolute;top:-.8rem;left:50%;width:6rem;height:1.6rem;background:rgba(236,220,170,.8);transform:translateX(-50%) rotate(-3deg)}
+.memo h3{font-size:1.7rem;margin-bottom:1rem}
+.memo ol{list-style:none;margin:0;padding:0;display:grid;gap:.7rem;counter-reset:step}
+.memo li{counter-increment:step;display:flex;align-items:baseline;gap:.8rem;font-weight:500}
+.memo li::before{content:counter(step);flex:none;font:800 1.5rem/1 Kanit,sans-serif;font-style:italic;color:var(--red)}
+.ring{display:inline-block;padding:0 .5rem;border:2px solid var(--red);border-radius:50% / 60%;font-weight:700;transform:rotate(-3deg)}
+.board footer{max-width:62rem;margin:0 auto;padding:2.4rem clamp(1rem,5vw,3rem) 3rem;color:#e0dadf;border-top:2px dashed rgba(246,239,232,.3)}
+@media (prefers-reduced-motion:reduce){.ticket,.menu a,.menu small{transition:none}.copied .copy-stamp{animation:none}}
 </style>
 </head>
 <body>
@@ -131,18 +185,17 @@ footer{padding:2rem clamp(1rem,5vw,3rem) 3rem;color:var(--muted);text-align:cent
   <nav class="top" aria-label="Main">
     <div class="logo" aria-hidden="true"></div>
     <div class="clock"><small>Thailand time</small><time id="clk">--:--:--</time></div>
-    <a href="#updates">Updates</a>
-    <a href="#team">Team</a>
-    <a href="#codes">Codes</a>
-    <span class="soon">Discord (in progress)</span>
   </nav>
   <div class="title">
-    <h1 aria-label="Beyond The Bell"><span class="ini">B</span>eyond <span class="l2"><span class="ini">T</span>he <span class="ini">B</span>ell</span></h1>
-    <p>A Roblox game set in Thailand. A town that keeps its own time, with its own weather and a few things you won’t expect.</p>
-    <div class="btns">
-      <a class="play" href="https://www.roblox.com/games/89341421288516" target="_blank" rel="noopener">Play on Roblox</a>
-      <span class="off">Discord: in progress</span>
-    </div>
+    <div class="tag"><b lang="th">โรงเรียน</b>A school town in Thailand, on Roblox</div>
+    <h1 aria-label="Beyond The Bell"><span class="w"><span class="ini">B</span>eyond</span><span class="w w2"><span class="the">The</span></span><span class="w w3"><span class="ini">B</span>ell</span></h1>
+    <a class="play" href="https://www.roblox.com/games/89341421288516" target="_blank" rel="noopener">Play on Roblox</a>
+    <ul class="menu">
+      <li><a href="#updates">Updates<small>what changed</small></a></li>
+      <li><a href="#team">Team<small>who made it</small></a></li>
+      <li><a href="#codes">Codes<small>redeem in game</small></a></li>
+      <li><span class="dim">Discord<small>in progress</small></span></li>
+    </ul>
   </div>
 </header>
 
@@ -173,20 +226,35 @@ footer{padding:2rem clamp(1rem,5vw,3rem) 3rem;color:var(--muted);text-align:cent
     <div class="team" id="teamList"></div>
   </section>
 
-  <section id="codes">
-    <h2>Codes</h2>
-    <p class="sub">available</p>
-    <div class="codes">
-      <button class="code" data-code="WebsiteRelease"><b>WebsiteRelease</b><small>Tap to copy</small></button>
-      <button class="code" data-code="Lwxx"><b>Lwxx</b><small>Tap to copy</small></button>
-    </div>
-    <p class="sub">expired</p>
-    <div class="codes"><div class="code exp"><b>BTBtest</b><small>Expired</small></div></div>
-    <p class="how">Beta test codes. Open Settings in the game, go to CODE and enter the code exactly as shown.</p>
-  </section>
 </main>
 
-<footer>Made by Ken and friends. Beyond The Bell is an independent game on Roblox and is not affiliated with Roblox Corporation.</footer>
+<div class="board" id="board">
+  <section id="codes">
+    <h2>Codes</h2>
+    <div class="wall">
+      <div class="tix">
+        <p class="chip on">available</p>
+        <ul class="rack">
+          <li><button class="ticket" data-code="WebsiteRelease"><span class="paper"><span class="stub"><b lang="th">รหัส</b><i>code</i></span><span class="body"><strong>WebsiteRelease</strong><small class="hint">Tap to copy</small></span></span><span class="copy-stamp" aria-hidden="true">Copied</span></button></li>
+          <li><button class="ticket" data-code="Lwxx"><span class="paper"><span class="stub"><b lang="th">รหัส</b><i>code</i></span><span class="body"><strong>Lwxx</strong><small class="hint">Tap to copy</small></span></span><span class="copy-stamp" aria-hidden="true">Copied</span></button></li>
+        </ul>
+        <p class="chip off">expired</p>
+        <ul class="rack">
+          <li><div class="ticket gone"><span class="paper"><span class="stub"><b lang="th">รหัส</b><i>code</i></span><span class="body"><strong>BTBtest</strong><small class="hint">No longer works</small></span></span><span class="rubber">Expired</span></div></li>
+        </ul>
+      </div>
+      <aside class="memo">
+        <h3>Beta test codes</h3>
+        <ol>
+          <li>Open Settings in the game</li>
+          <li>Go to <span class="ring">CODE</span></li>
+          <li>Type the code exactly as shown</li>
+        </ol>
+      </aside>
+    </div>
+  </section>
+  <footer>Made by Ken and friends. Beyond The Bell is an independent game on Roblox and is not affiliated with Roblox Corporation.</footer>
+</div>
 
 <script>
 // Falling petals (pink by day, red otherwise; the color comes from data-time in CSS).
@@ -313,14 +381,23 @@ if (ids.length) {
   }
 
   // Tap a code to copy it.
-  document.querySelectorAll("button.code").forEach(function (b) {
+  document.querySelectorAll("button.ticket").forEach(function (b) {
     b.addEventListener("click", function () {
-      var code = b.getAttribute("data-code"), label = b.querySelector("small");
-      function done() { label.textContent = "Copied!"; setTimeout(function () { label.textContent = "Tap to copy"; }, 1500); }
+      var code = b.getAttribute("data-code"), label = b.querySelector(".hint");
+      function done() { label.textContent = "Copied!"; b.classList.add("copied"); clearTimeout(b._t); b._t = setTimeout(function () { label.textContent = "Tap to copy"; b.classList.remove("copied"); }, 1600); }
       if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(code).then(done, function () {}); }
       else { var t = document.createElement("textarea"); t.value = code; document.body.appendChild(t); t.select(); try { document.execCommand("copy"); done(); } catch (e) {} t.remove(); }
     });
   });
+})();
+
+// Torn paper edge along the top of the codes board (a fixed jagged line, same every visit).
+(function () {
+  var s = 11, pts = [];
+  function r() { s = (s * 9301 + 49297) % 233280; return s / 233280; }
+  for (var i = 0; i <= 40; i++) pts.push((i * 2.5) + "% " + (2 + r() * 15).toFixed(1) + "px");
+  pts.push("100% 100%", "0 100%");
+  document.getElementById("board").style.setProperty("--edge", "polygon(" + pts.join(",") + ")");
 })();
 </script>
 </body>
