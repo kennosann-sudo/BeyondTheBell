@@ -79,16 +79,19 @@ h2{font-size:1.8rem;margin-bottom:1.2rem}
 .rows p{margin:.2rem 0 0;color:var(--muted)}
 @media (min-width:720px){.rows li{grid-template-columns:9rem 1fr}.rows time,.rows .when{grid-row:1/3}}
 
-.team{display:flex;flex-wrap:wrap;gap:2rem 2.5rem}
-.member{width:9.5rem;text-align:center}
-.photo{width:9.5rem;height:9.5rem;border-radius:50%;overflow:hidden;background:#2b2b31;border:4px solid var(--sign);margin-bottom:.7rem}
+.team{display:flex;flex-wrap:wrap;gap:2rem 1.75rem}
+.member{width:10.5rem;background:var(--paper);color:var(--paper-ink);padding:.6rem .6rem 1rem;box-shadow:0 3px 0 rgba(0,0,0,.35);transform:rotate(-1.4deg);transition:transform .25s ease}
+.member:nth-child(even){transform:rotate(1.2deg)}
+.member:hover,.member:focus-within{transform:rotate(0)}
+.photo{aspect-ratio:1;overflow:hidden;background:#59675d;margin-bottom:.7rem;transition:background .25s ease}
+.member:hover .photo,.member:focus-within .photo{background:var(--sign)}
 .photo svg,.photo img{display:block;width:100%;height:100%;object-fit:cover}
-.photo img{filter:grayscale(1);transition:filter .35s ease}
+.photo img{filter:grayscale(1);transition:filter .25s ease}
 .member:hover .photo img,.member:focus-within .photo img{filter:none}
-@media (hover:none){.photo img{filter:none}}
-@media (prefers-reduced-motion:reduce){.photo img{transition:none}html{scroll-behavior:auto}}
-.member h3{font-size:1.1rem;overflow-wrap:anywhere}
-.member p{margin:.15rem 0 0;color:var(--muted);font-size:.95rem}
+@media (hover:none){.photo img{filter:none}.photo{background:var(--sign)}}
+@media (prefers-reduced-motion:reduce){.member,.photo,.photo img{transition:none}html{scroll-behavior:auto}}
+.member h3{font-size:1.05rem;overflow-wrap:anywhere}
+.member p{margin:.2rem 0 0;color:var(--roof);font:600 .95rem "Bai Jamjuree",sans-serif}
 footer{padding:1.5rem clamp(1rem,5vw,3rem) 3rem;color:var(--muted);text-align:center;font-size:.95rem}
 </style>
 </head>
@@ -153,49 +156,57 @@ footer{padding:1.5rem clamp(1rem,5vw,3rem) 3rem;color:var(--muted);text-align:ce
 
 <script>
 // Add team members here. id = Roblox user id (the number in roblox.com/users/ID/profile).
-// name is only a backup, shown if Roblox can't be reached. Leave id as null for an empty slot.
+// One card per role. name is only a backup, shown if Roblox can't be reached.
+var KEN = 3578719618, CLOTHES = 3543598142;
 var TEAM = [
-  { id: 3578719618, name: "Ken", role: "Developer" },
-  { id: null, name: "Team member", role: "Role" },
-  { id: null, name: "Team member", role: "Role" }
+  { id: KEN, name: "Ken", role: "Developer" },
+  { id: KEN, name: "Ken", role: "Scripter" },
+  { id: KEN, name: "Ken", role: "Builder" },
+  { id: KEN, name: "Ken", role: "VFX" },
+  { id: KEN, name: "Ken", role: "Animation" },
+  { id: CLOTHES, name: "Team member", role: "Clothes Designer / Tester" }
 ];
 // Roblox blocks direct requests from websites, so these go through a public proxy.
 // If it ever stops working, swap these two lines for your own proxy address.
 var USERS_API  = "https://users.roproxy.com";
 var THUMBS_API = "https://thumbnails.roproxy.com";
 
-var SILHOUETTE = '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="40" r="17" fill="#4a4a52"/><path d="M16 100c0-22 14-36 34-36s34 14 34 36z" fill="#4a4a52"/></svg>';
+var SILHOUETTE = '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="40" r="17" fill="#3f4a43"/><path d="M16 100c0-22 14-36 34-36s34 14 34 36z" fill="#3f4a43"/></svg>';
 var list = document.getElementById("teamList");
 var cards = TEAM.map(function (m) {
   var el = document.createElement("article");
   el.className = "member";
+  el.tabIndex = 0;
   el.innerHTML = '<div class="photo">' + SILHOUETTE + '</div><h3></h3><p></p>';
   el.querySelector("h3").textContent = m.name;
   el.querySelector("p").textContent = m.role;
   list.appendChild(el);
   return el;
 });
+function cardsFor(id) { return cards.filter(function (c, i) { return TEAM[i].id === id; }); }
 
-var ids = TEAM.filter(function (m) { return m.id; }).map(function (m) { return m.id; });
+var ids = [];
+TEAM.forEach(function (m) { if (m.id && ids.indexOf(m.id) < 0) ids.push(m.id); });
 if (ids.length) {
   fetch(THUMBS_API + "/v1/users/avatar-headshot?userIds=" + ids.join(",") + "&size=420x420&format=Png&isCircular=false")
     .then(function (r) { return r.json(); })
     .then(function (res) {
       (res.data || []).forEach(function (t) {
-        var i = TEAM.findIndex(function (m) { return m.id === t.targetId; });
-        if (i < 0 || !t.imageUrl) return;
-        var img = new Image();
-        img.alt = "";
-        img.onload = function () { var p = cards[i].querySelector(".photo"); p.innerHTML = ""; p.appendChild(img); };
-        img.src = t.imageUrl;
+        if (!t.imageUrl) return;
+        cardsFor(t.targetId).forEach(function (c) {
+          var img = new Image();
+          img.alt = "";
+          img.onload = function () { var p = c.querySelector(".photo"); p.innerHTML = ""; p.appendChild(img); };
+          img.src = t.imageUrl;
+        });
       });
     }).catch(function () {});
-  TEAM.forEach(function (m, i) {
-    if (!m.id) return;
-    fetch(USERS_API + "/v1/users/" + m.id)
+  ids.forEach(function (id) {
+    fetch(USERS_API + "/v1/users/" + id)
       .then(function (r) { return r.json(); })
-      .then(function (u) { if (u && u.name) cards[i].querySelector("h3").textContent = u.name; })
-      .catch(function () {});
+      .then(function (u) {
+        if (u && u.name) cardsFor(id).forEach(function (c) { c.querySelector("h3").textContent = u.name; });
+      }).catch(function () {});
   });
 }
 </script>
