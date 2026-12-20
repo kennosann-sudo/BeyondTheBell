@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Beyond The Bell</title>
+<meta name="claude:search" content="Official website for Beyond The Bell, a Roblox game set in Thailand. Visitors read about the game and press a button to play it on Roblox. The page is styled like a Thai bus stop shelter with a green roof, a yellow sign board and a wooden slat wall.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@600;700&family=Sarabun:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --night:#121c18; --roof:#1f6b4a; --roof-dark:#14472f;
+  --sign:#f2b900; --sign-ink:#2a2208;
+  --wood:#8a5a33; --wood-dark:#5a3a20;
+  --text:#f1eee6; --muted:#b9c2bb;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--night);color:var(--text);font:400 1.0625rem/1.65 Sarabun,system-ui,sans-serif}
+h1,h2,h3{font-family:"Bai Jamjuree",Sarabun,system-ui,sans-serif;margin:0;line-height:1.1}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sign);outline-offset:3px}
+
+.roof{height:34px;background:var(--roof);border-bottom:8px solid var(--roof-dark);margin:0 -2vw;border-radius:0 0 6px 6px}
+.sign{background:var(--sign);color:var(--sign-ink);display:flex;align-items:center;gap:1.25rem;padding:1.25rem clamp(1rem,5vw,3rem)}
+.logo{flex:none;width:clamp(56px,9vw,88px);aspect-ratio:1;border-radius:50%;background:var(--roof);border:6px solid var(--roof-dark);box-shadow:inset 0 0 0 5px var(--sign)}
+.sign h1{font-size:clamp(2rem,7vw,4.25rem);font-weight:700;letter-spacing:-.01em}
+.sign p{margin:.25rem 0 0;font-weight:500}
+
+.wall{
+  background:
+    repeating-linear-gradient(90deg,var(--wood) 0 44px,var(--wood-dark) 44px 46px,transparent 46px 58px),
+    var(--night);
+  padding:clamp(2.5rem,8vw,5rem) clamp(1rem,5vw,3rem);
+}
+.plate{max-width:34rem;background:var(--night);padding:1.75rem;border-left:6px solid var(--sign)}
+.plate p{margin:0 0 1.25rem;color:var(--text)}
+.play{display:inline-block;background:var(--sign);color:var(--sign-ink);font:700 1.15rem "Bai Jamjuree",sans-serif;padding:.8rem 1.6rem;border-radius:999px;text-decoration:none}
+.play:hover{background:#ffd23a}
+
+main{max-width:60rem;margin:0 auto;padding:clamp(2rem,6vw,4rem) clamp(1rem,5vw,3rem)}
+.row{display:grid;grid-template-columns:minmax(0,1fr);gap:.5rem 3rem;padding:1.75rem 0;border-top:1px solid #2c3a33}
+.row:last-child{border-bottom:1px solid #2c3a33}
+.row h2{font-size:1.5rem}
+.row p{margin:0;color:var(--muted);max-width:60ch}
+@media (min-width:720px){.row{grid-template-columns:16rem minmax(0,1fr)}}
+
+footer{padding:2rem clamp(1rem,5vw,3rem) 3rem;color:var(--muted);text-align:center;font-size:.95rem}
+</style>
+</head>
+<body>
+<div class="roof" aria-hidden="true"></div>
+<header class="sign">
+  <div class="logo" aria-hidden="true"></div>
+  <div>
+    <h1>Beyond The Bell</h1>
+    <p>A Roblox game set in Thailand</p>
+  </div>
+</header>
+
+<section class="wall">
+  <div class="plate">
+    <p>Explore a Thai town that keeps its own time, with its own weather, its own calendar and a few things you won’t expect.</p>
+    <a class="play" id="play" href="https://www.roblox.com/" target="_blank" rel="noopener">Play on Roblox</a>
+  </div>
+</section>
+
+<main>
+  <div class="row">
+    <h2>A world on a clock</h2>
+    <p>Day turns to night, rain rolls in, and the in-game calendar follows real time, so the town is never in the same state twice.</p>
+  </div>
+  <div class="row">
+    <h2>Play the piano</h2>
+    <p>Find the pianos and keyboards around the map and play them yourself, with chords.</p>
+  </div>
+  <div class="row">
+    <h2>Not always calm</h2>
+    <p>Some places feel wrong. Watch for static, lost signal, and falls that hurt.</p>
+  </div>
+</main>
+
+<footer>Made by Ken. Beyond The Bell is an independent game on Roblox.</footer>
+</body>
+</html>
